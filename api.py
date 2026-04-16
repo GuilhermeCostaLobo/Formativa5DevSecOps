@@ -4,6 +4,11 @@ from logging import getLogger, StreamHandler, FileHandler, Formatter, DEBUG
 from time import sleep
 from random import randint
 
+<<<<<<< HEAD
+=======
+import psutil
+
+>>>>>>> bd42f6b (initial)
 API = FastAPI()
 
 PRODUTOS = {
@@ -35,6 +40,32 @@ PRODUTOS = {
 }
 
 PEDIDOS = []
+<<<<<<< HEAD
+=======
+QUANTIDADE_ERROS = {
+    'except': 0,
+    'erros_api' : 0
+}
+
+QUANTIDADE_PEDIDOS = 0
+
+LATENCIA_MEDIA_ENDPOINT = {
+    '/produtos': 0,
+    '/pedidos': 0,
+
+}
+
+
+def coletar_saturacao():
+    uso_cpu = psutil.cpu_percent()
+    uso_memoria = psutil.virtual_memory().percent
+
+    return uso_cpu, uso_memoria
+
+def contabilizar_erro():
+    global QUANTIDADE_ERROS
+    QUANTIDADE_ERROS += 1
+>>>>>>> bd42f6b (initial)
 
 def simula_latencia(tempo_min: int, tempo_max: int) -> int:
     t = randint(tempo_min, tempo_max) / 10
@@ -63,11 +94,43 @@ def pedido(nome_produto: str, response: Response):
 
     PEDIDOS.append(PRODUTOS[nome_produto])
 
+<<<<<<< HEAD
     return {"status": "Pedido realizado com sucesso"}
 
+=======
+    
+
+    return {"status": "Pedido realizado com sucesso"}
+
+
+
+>>>>>>> bd42f6b (initial)
 @API.get("/pedidos", status_code=status.HTTP_200_OK)
 def listar_pedidos():
     # Simulando latência
     t = simula_latencia(0, 10)
+<<<<<<< HEAD
 
     return PEDIDOS
+=======
+    inicio = perf_counter()
+    
+    try:
+        print("Pedidos listados")
+        return PEDIDOS
+    except:
+        return {"status": "Erro ao listar pedidos"}
+    finally:
+        fim = perf_counter()
+        print(f"Latencia/produtos ->: {fim - inicio:.3f}")
+
+    return PEDIDOS  
+
+def contabilizarlatencia(endpoint: str, latencia: float):
+    global LATENCIA_MEDIA_ENDPOINT
+    LATENCIA_MEDIA_ENDPOINT[endpoint] += latencia 
+
+def contabilizar_requisicoes():
+    global QUANTIDADE_REQUISICOES
+    QUANTIDADE_REQUISICOES += 1
+>>>>>>> bd42f6b (initial)

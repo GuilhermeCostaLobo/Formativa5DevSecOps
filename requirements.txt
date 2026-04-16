@@ -1,2 +1,7 @@
 fastapi[standard]
+<<<<<<< HEAD
 requests
+=======
+requests
+psutil
+>>>>>>> bd42f6b (initial)

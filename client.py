@@ -30,4 +30,8 @@ def main():
     print("Fim!")
 
 if __name__ == "__main__":
+<<<<<<< HEAD
     main()
+=======
+    main()
+>>>>>>> bd42f6b (initial)
